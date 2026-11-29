@@ -28,7 +28,7 @@ export const pricelist: PriceCategory[] = [
     category: 'Стены и перегородки',
     items: [
       { name: 'Штукатурка стен по маякам с грунтовкой', unit: 'м²', price: 24 },
-      { name: 'Шпатлёвка стен 2 слоя с грунтовкой', unit: 'м²', price: 9 },
+      { name: 'Шпатлёвка стен 2 слоя с грунтовкой', unit: 'м²', price: 17 },
       { name: 'шлифовка стен под покраску', unit: 'м²', price: 9 },
       { name: 'шлифовка стен под обои', unit: 'м²', price: 5 },
       { name: 'Армирование стен сеткой', unit: 'м²', price: 8 },
@@ -42,6 +42,7 @@ export const pricelist: PriceCategory[] = [
       { name: 'Малярные уголки, монтаж', unit: 'м.п', price: 8 },
       { name: 'Облицовка стен ГКЛ в 1 слой', unit: 'м²', price: 35 },
       { name: 'Облицовка стен ГКЛ в 2 слоя', unit: 'м²', price: 40 },
+      { name: 'изготовление каркаса из гкл', unit: 'м²', price: 30 },
       { name: 'Оклейка стен обоями без подбора рисунка', unit: 'м²', price: 10 },
       { name: 'Оклейка стен обоями с подборо рисунка', unit: 'м²', price: 13 },
       { name: 'Расчистка стен от старой краски', unit: 'м²', price: 25 },
@@ -50,6 +51,8 @@ export const pricelist: PriceCategory[] = [
       { name: 'Стеновые панели, монтаж с обрешеткой', unit: 'м²', price: 20 },
       { name: 'уменьшение проема', unit: 'м.п', price: 25 },
       { name: 'демонтаж штукатурки', unit: 'м²', price: 8 },
+      { name: 'утепление стен', unit: 'м²', price: 10 },
+      { name: 'расбивка углов', unit: 'м.п', price: 10 },
     ],
   },
   {
