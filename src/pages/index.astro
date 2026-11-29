@@ -50,11 +50,6 @@ const businessJsonLd = {
   ],
 };
 
-const worksGallery = [
-  { title: 'Гостиная', alt: 'Ремонт квартиры в Гомеле под ключ — гостиная', tag: 'Под ключ' },
-  { title: 'Комната', alt: 'Косметический ремонт квартиры в Гомеле', tag: 'Косметический' },
-  { title: 'Ваш объект', alt: 'Заказать ремонт квартиры в Гомеле', tag: 'Ваш объект' },
-];
 ---
 
 <BaseLayout title={title} description={description} image="/images/og-default.jpeg" jsonLd={[businessJsonLd]}>
@@ -82,7 +77,7 @@ const worksGallery = [
 
     <Calculator client:load />
 
-    <Gallery items={worksGallery} />
+    <Gallery title="Фото выполненных работ" tag="портфолио" />
 
     <Process />
     <Reviews />
