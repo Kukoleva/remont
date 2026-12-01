@@ -4,9 +4,11 @@ import Reviews from './sections/Reviews.astro';
 import FAQ from './sections/FAQ.astro';
 import Gallery from './sections/Gallery.astro';
 import CTA from './sections/CTA.astro';
+import { servicesNav } from '../data/navigation';
 
 interface Props {
   service: { label: string; intro: string };
+  slug: string;
   details: {
     includes: string[];
     priceTable: { name: string; unit: string; price: number }[];
@@ -16,7 +18,9 @@ interface Props {
   content?: (...args: unknown[]) => unknown;
 }
 
-const { service, details, content: Body } = Astro.props;
+const { service, slug, details, content: Body } = Astro.props;
+
+const relatedServices = servicesNav.filter((s) => s.href !== `/${slug}/`);
 ---
 
 <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6">
@@ -68,6 +72,17 @@ const { service, details, content: Body } = Astro.props;
 </section>
 
 <Gallery items={details.gallery} title={`Наши проекты: ${service.label.toLowerCase()}`} />
+
+<section class="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+  <h2 class="mb-8 text-center font-display text-3xl font-bold">Сопутствующие услуги</h2>
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {relatedServices.map((s) => (
+      <a href={s.href} class="rounded-2xl border border-line bg-card p-5 transition hover:-translate-y-1 hover:border-accent/60 hover:shadow-xl hover:shadow-accent/10">
+        <span class="font-bold">{s.label}</span>
+      </a>
+    ))}
+  </div>
+</section>
 
 <Process />
 <Reviews />

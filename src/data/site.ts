@@ -14,6 +14,11 @@ export const site = {
     telegramHandle: '@Wiktormocart',
     viber: 'https://viber.click/375256669409',
   },
+  address: {
+    street: 'ул. Давыдовская, 18',
+    city: 'Гомель',
+    country: 'BY',
+  },
   stats: [
     ['3 года', 'гарантия на работы'],
     ['0 BYN', 'выезд и смета'],

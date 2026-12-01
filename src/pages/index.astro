@@ -36,7 +36,12 @@ const businessJsonLd = {
   telephone: site.contacts.phone,
   url: site.url,
   priceRange: 'BYN',
-  address: { '@type': 'PostalAddress', addressLocality: 'Гомель', addressCountry: 'BY' },
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    addressLocality: site.address.city,
+    addressCountry: site.address.country,
+  },
   areaServed: { '@type': 'City', name: 'Гомель' },
   aggregateRating: { '@type': 'AggregateRating', ratingValue: '5', reviewCount: site.reviews.length },
   serviceType: [

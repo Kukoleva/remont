@@ -1,4 +1,5 @@
 ---
+import { Image, getImage, type ImageMetadata } from 'astro:assets';
 import SectionHeading from '../ui/SectionHeading.astro';
 import { workTitles } from '../../data/works';
 
@@ -9,32 +10,32 @@ interface Props {
 
 const { title = 'Фото выполненных работ', tag = 'портфолио' } = Astro.props;
 
-const imageFiles = [
-  '2.jpeg', '5.jpeg', '6.jpeg', '8.jpeg', '9.jpeg',
-  '11.jpeg', '13.jpeg', '16.jpeg', '18.jpeg', '19.jpeg',
-  '20.jpeg', '23.jpeg', '24.jpeg', '25.jpeg', '26.jpeg', '27.jpeg',
-  '28.jpeg', '29.jpeg', '30.jpeg', '32.jpeg', '33.jpeg', '34.jpeg',
-  '35.jpeg', '36.jpeg', '37.jpeg', '38.jpeg', '39.jpeg',
-];
-
-// Убираем дубль (в исходном списке «20.jpeg» был дважды) и сортируем по номеру файла
-const sortedFiles = [...new Set(imageFiles)].sort(
-  (a, b) => Number.parseInt(a, 10) - Number.parseInt(b, 10),
+const modules = import.meta.glob<{ default: ImageMetadata }>(
+  '../../assets/images/works/*.jpeg',
+  { eager: true },
 );
 
-const images = sortedFiles.map((file) => {
-  const fileName = file.replace(/\.[^/.]+$/, '');
-  const info = workTitles[fileName] ?? {};
-  const num = fileName.replace(/\D/g, '') || '';
-  return {
-    src: `/images/${file}`,
-    w: 800,
-    h: 600,
-    title: info.title || (num ? `Работа ${num}` : fileName),
-    alt: info.alt || `Ремонт — ${fileName}`,
-    tag: info.tag || tag,
-  };
-});
+const images = Object.entries(modules)
+  .map(([path, mod]) => {
+    const file = path.split(/[\\/]/).pop() ?? '';
+    const fileName = file.replace(/\.[^/.]+$/, '');
+    const info = workTitles[fileName] ?? {};
+    const num = Number.parseInt(fileName.replace(/\D/g, '') || '0', 10);
+    return {
+      src: mod.default,
+      w: mod.default.width,
+      h: mod.default.height,
+      num,
+      title: info.title || (num ? `Работа ${num}` : fileName),
+      alt: info.alt || `Ремонт — ${fileName}`,
+      tag: info.tag || tag,
+    };
+  })
+  .sort((a, b) => a.num - b.num);
+
+const firstImgSrc = images.length
+  ? (await getImage({ src: images[0].src })).src
+  : '';
 ---
 
 <section id="works" class="mx-auto max-w-7xl scroll-mt-20 px-4 py-20 sm:px-6">
@@ -47,7 +48,7 @@ const images = sortedFiles.map((file) => {
           {images.map((img, i) => (
             <figure data-gallery-slide class="relative w-full shrink-0 snap-center">
               <button type="button" data-gallery-open={i} aria-label={`Открыть фото: ${img.title}`} class="group block w-full cursor-zoom-in">
-                <img src={img.src} alt={img.alt} width={img.w} height={img.h} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" draggable="false" class="aspect-[4/3] w-full select-none object-cover transition-transform duration-500 group-hover:scale-105 sm:aspect-[16/9]" />
+                <Image src={img.src} alt={img.alt} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" class="aspect-[4/3] w-full select-none object-cover transition-transform duration-500 group-hover:scale-105 sm:aspect-[16/9]" />
               </button>
               <figcaption class="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 bg-gradient-to-t from-black/80 via-black/30 to-transparent px-5 pb-4 pt-16">
                 <span class="text-sm font-bold text-white drop-shadow">{img.title}</span>
@@ -127,7 +128,7 @@ const images = sortedFiles.map((file) => {
 
       <img
         data-gallery-lightbox-img
-        src={images[0].src}
+        src={firstImgSrc}
         alt=""
         draggable="false"
         class="max-h-[88vh] max-w-[92vw] select-none rounded-xl object-contain shadow-2xl transition-transform duration-200 ease-out"
