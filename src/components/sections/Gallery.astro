@@ -167,15 +167,37 @@ const images = sortedFiles.map((file) => {
 
     let current = 0;
     let zoom = 1;
+    let tx = 0;
+    let ty = 0;
 
     const clamp = (i) => Math.min(Math.max(i, 0), slides.length - 1);
 
     totalEl.textContent = String(slides.length);
 
+    // Отключаем нативную прокрутку на фото, чтобы работало перетаскивание
+    lbImg.style.touchAction = 'none';
+
+    function applyTransform() {
+      lbImg.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${zoom})`;
+      lbImg.style.cursor = zoom > 1 ? 'grab' : '';
+    }
+
     function setZoom(next) {
       zoom = Math.min(Math.max(next, 0.5), 5);
-      lbImg.style.transform = `scale(${zoom})`;
+      if (zoom <= 1) {
+        tx = 0;
+        ty = 0;
+      }
+      applyTransform();
       zoomValue.textContent = `${Math.round(zoom * 100)}%`;
+    }
+
+    function resetView() {
+      zoom = 1;
+      tx = 0;
+      ty = 0;
+      applyTransform();
+      zoomValue.textContent = '100%';
     }
 
     function render() {
@@ -195,7 +217,7 @@ const images = sortedFiles.map((file) => {
       lbImg.src = img.src;
       lbImg.alt = img.alt;
       lbCounter.textContent = `${current + 1} / ${slides.length}`;
-      setZoom(1);
+      resetView();
       lightbox.classList.remove('hidden');
       lightbox.classList.add('flex');
       document.body.style.overflow = 'hidden';
@@ -205,7 +227,7 @@ const images = sortedFiles.map((file) => {
       lightbox.classList.add('hidden');
       lightbox.classList.remove('flex');
       document.body.style.overflow = '';
-      setZoom(1);
+      resetView();
     }
 
     prevBtn.addEventListener('click', () => goTo(current - 1));
@@ -253,6 +275,42 @@ const images = sortedFiles.map((file) => {
       setZoom(zoom / 1.25);
     });
     lbImg.addEventListener('dblclick', () => setZoom(zoom > 1.5 ? 1 : 2));
+
+    // Перетаскивание увеличенного фото
+    let panning = false;
+    let startX = 0;
+    let startY = 0;
+    let startTx = 0;
+    let startTy = 0;
+
+    lbImg.addEventListener('pointerdown', (e) => {
+      if (zoom <= 1) return;
+      panning = true;
+      startX = e.clientX;
+      startY = e.clientY;
+      startTx = tx;
+      startTy = ty;
+      lbImg.style.cursor = 'grabbing';
+      lbImg.setPointerCapture(e.pointerId);
+    });
+
+    lbImg.addEventListener('pointermove', (e) => {
+      if (!panning) return;
+      tx = startTx + (e.clientX - startX);
+      ty = startTy + (e.clientY - startY);
+      applyTransform();
+    });
+
+    const endPan = (e) => {
+      if (!panning) return;
+      panning = false;
+      applyTransform();
+      if (lbImg.hasPointerCapture(e.pointerId)) {
+        lbImg.releasePointerCapture(e.pointerId);
+      }
+    };
+    lbImg.addEventListener('pointerup', endPan);
+    lbImg.addEventListener('pointercancel', endPan);
 
     lightbox.addEventListener(
       'wheel',
