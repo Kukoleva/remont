@@ -41,7 +41,7 @@ export const serviceDetails: Record<string, ServiceDetails> = {
       { name: 'Косметический ремонт', unit: 'м²', price: 50 },
       { name: 'Капитальный ремонт', unit: 'м²', price: 200 },
       { name: 'Ремонт под ключ', unit: 'м²', price: 200 },
-      { name: 'Дизайнерский ремонт', unit: 'м²', price: 120 },
+      { name: 'Дизайнерский ремонт', unit: 'м²', price: 400 },
       { name: 'Штукатурка стен по маякам', unit: 'м²', price: 24 },
       { name: 'Укладка ламината', unit: 'м²', price: 12 },
     ],
@@ -90,7 +90,7 @@ export const serviceDetails: Record<string, ServiceDetails> = {
     ],
   },
   'elektrika': {
-    priceFrom: 'от 2 BYN/точка',
+    priceFrom: 'от 10 BYN/точка',
     includes: [
       'Полная или частичная замена электропроводки',
       'Сборка и монтаж электрического щита',
@@ -154,7 +154,7 @@ export const serviceDetails: Record<string, ServiceDetails> = {
     ],
   },
   'remont-kottedzhey': {
-    priceFrom: 'от 60 BYN/м²',
+    priceFrom: 'от 200 BYN/м²',
     includes: [
       'Капитальный ремонт коттеджей и домов',
       'Черновая и чистовая отделка',
@@ -166,8 +166,8 @@ export const serviceDetails: Record<string, ServiceDetails> = {
       'Авторский надзор и фотоотчёты',
     ],
     priceTable: [
-      { name: 'Капитальный ремонт', unit: 'м²', price: 60 },
-      { name: 'Ремонт под ключ', unit: 'м²', price: 100 },
+      { name: 'Капитальный ремонт', unit: 'м²', price: 200 },
+      { name: 'Ремонт под ключ', unit: 'м²', price: 400 },
       { name: 'Штукатурка стен по маякам', unit: 'м²', price: 24 },
       { name: 'Стяжка пола, монтаж', unit: 'м²', price: 27 },
       { name: 'Подвесной потолок из ГКЛ', unit: 'м²', price: 40 },
