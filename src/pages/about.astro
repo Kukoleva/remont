@@ -7,7 +7,7 @@ import Reviews from '../components/sections/Reviews.astro';
 import CTA from '../components/sections/CTA.astro';
 import { site } from '../data/site';
 
-const title = 'О мастере — ремонт квартир в Гомеле';
+const title = 'О нас — ремонт квартир в Гомеле';
 const description =
   'Частный мастер по ремонту квартир в Гомеле. Работаю по договору, даю гарантию 3 года, бесплатный выезд на замер. Ремонт, отделка, сантехника, электрика.';
 
@@ -21,7 +21,6 @@ const personJsonLd = {
   worksFor: { '@type': 'Organization', name: site.brand },
   address: {
     '@type': 'PostalAddress',
-    streetAddress: site.address.street,
     addressLocality: site.address.city,
     addressCountry: site.address.country,
   },
@@ -32,13 +31,13 @@ const breadcrumbJsonLd = {
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Главная', item: `${site.url}/` },
-    { '@type': 'ListItem', position: 2, name: 'О мастере', item: `${site.url}/about/` },
+    { '@type': 'ListItem', position: 2, name: 'О нас', item: `${site.url}/about/` },
   ],
 };
 ---
 
 <BaseLayout title={title} description={description} jsonLd={[personJsonLd, breadcrumbJsonLd]}>
-  <PageHeader title="О мастере" eyebrow="о мастере" breadcrumb={[{ name: 'О мастере' }]} />
+  <PageHeader title="О нас" eyebrow="о нас" breadcrumb={[{ name: 'О нас' }]} />
   <section class="section">
     <div class="container-ql">
       <div class="grid gap-12 lg:grid-cols-2 lg:items-start">

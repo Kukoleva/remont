@@ -9,7 +9,6 @@ import Process from '../components/sections/Process.astro';
 import Reviews from '../components/sections/Reviews.astro';
 import FAQ from '../components/sections/FAQ.astro';
 import CTA from '../components/sections/CTA.astro';
-import Calculator from '../components/Calculator.tsx';
 import { site } from '../data/site';
 
 const allServices = await getCollection('services');
@@ -38,7 +37,6 @@ const businessJsonLd = {
   priceRange: 'BYN',
   address: {
     '@type': 'PostalAddress',
-    streetAddress: site.address.street,
     addressLocality: site.address.city,
     addressCountry: site.address.country,
   },
@@ -61,7 +59,6 @@ const businessJsonLd = {
     <Hero />
     <Philosophy />
     <ServicesGrid services={services} />
-    <Calculator client:visible />
     <Gallery title="Фото выполненных работ" tag="портфолио" />
     <Process />
     <Reviews />

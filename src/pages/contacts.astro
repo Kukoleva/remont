@@ -19,7 +19,6 @@ const contactJsonLd = {
   priceRange: 'BYN',
   address: {
     '@type': 'PostalAddress',
-    streetAddress: site.address.street,
     addressLocality: site.address.city,
     addressCountry: site.address.country,
   },
@@ -60,7 +59,7 @@ const contacts = [
         <div class="rounded-[3px] border border-border-hairline bg-bg-elevated p-6">
           <h2 class="font-display text-xl font-medium text-text-deep">Адрес, график и зона работы</h2>
           <ul class="mt-4 space-y-3 text-sm text-text-muted">
-            <li class="flex gap-2.5"><span class="mt-1.5 flex h-1.5 w-1.5 shrink-0 rounded-full bg-accent-gold" aria-hidden="true"></span> {site.address.street}, {site.address.city}</li>
+            <li class="flex gap-2.5"><span class="mt-1.5 flex h-1.5 w-1.5 shrink-0 rounded-full bg-accent-gold" aria-hidden="true"></span> {site.address.city}</li>
             <li class="flex gap-2.5"><span class="mt-1.5 flex h-1.5 w-1.5 shrink-0 rounded-full bg-accent-gold" aria-hidden="true"></span> Гомель и район — выезд на замер бесплатно</li>
             <li class="flex gap-2.5"><span class="mt-1.5 flex h-1.5 w-1.5 shrink-0 rounded-full bg-accent-gold" aria-hidden="true"></span> Пн–Вс: 9:00–20:00</li>
             <li class="flex gap-2.5"><span class="mt-1.5 flex h-1.5 w-1.5 shrink-0 rounded-full bg-accent-gold" aria-hidden="true"></span> Работаю официально как ИП — по договору</li>
@@ -75,8 +74,8 @@ const contacts = [
     <div class="container-ql">
       <div class="overflow-hidden rounded-[3px] border border-border-hairline">
         <iframe
-          title="РемонтГомель — Гомель, ул. Давыдовская, 18"
-          src="https://yandex.by/map-widget/v1/?text=%D0%93%D0%BE%D0%BC%D0%B5%D0%BB%D1%8C%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%94%D0%B0%D0%B2%D1%8B%D0%B4%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%2018&z=16"
+          title="РемонтГомель — Гомель"
+          src="https://yandex.by/map-widget/v1/?text=%D0%93%D0%BE%D0%BC%D0%B5%D0%BB%D1%8C&z=12"
           width="100%"
           height="380"
           style="border:0"

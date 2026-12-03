@@ -4,6 +4,7 @@ import PageHeader from '../components/PageHeader.astro';
 import CTA from '../components/sections/CTA.astro';
 import FAQ from '../components/sections/FAQ.astro';
 import RenoCalculator from '../components/RenoCalculator.tsx';
+import Calculator from '../components/Calculator.tsx';
 
 const title = 'Рассчитать стоимость ремонта квартиры в Гомеле — калькулятор сметы';
 const description = 'Калькулятор ремонта квартиры в Гомеле: выберите тип ремонта (косметический, капитальный, дизайнерский) и площадь — получите ориентировочную смету работ за минуту. Бесплатный замер.';
@@ -46,6 +47,7 @@ const serviceJsonLd = {
       <RenoCalculator client:visible />
     </div>
   </section>
+  <Calculator client:visible />
   <FAQ items={faq} title="Вопросы о расчёте" />
   <CTA />
 </BaseLayout>

@@ -29,7 +29,8 @@ const navLink =
           ))}
         </div>
       </details>
-      <a href="/about/" class={navLink}>О мастере</a>
+      <a href="/calculator/" class={navLink}>Калькулятор</a>
+      <a href="/about/" class={navLink}>О нас</a>
       <a href="/blog/" class={navLink}>Блог</a>
       <a href="/contacts/" class={navLink}>Контакты</a>
     </nav>
@@ -50,7 +51,8 @@ const navLink =
         {servicesNav.map((s) => (
           <a href={s.href} class="block border-b border-border-hairline py-3 text-sm font-medium text-text-deep">{s.label}</a>
         ))}
-        <a href="/about/" class="block border-b border-border-hairline py-3 text-sm font-medium text-text-deep">О мастере</a>
+        <a href="/calculator/" class="block border-b border-border-hairline py-3 text-sm font-medium text-text-deep">Калькулятор</a>
+        <a href="/about/" class="block border-b border-border-hairline py-3 text-sm font-medium text-text-deep">О нас</a>
         <a href="/blog/" class="block border-b border-border-hairline py-3 text-sm font-medium text-text-deep">Блог</a>
         <a href="/contacts/" class="block border-b border-border-hairline py-3 text-sm font-medium text-text-deep">Контакты</a>
         <a href={site.contacts.phoneHref} class="block py-3 text-sm font-semibold text-text-deep">{site.contacts.phone}</a>

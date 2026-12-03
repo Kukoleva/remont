@@ -58,7 +58,7 @@ export const serviceDetails: Record<string, ServiceDetails> = {
     ],
   },
   'santehnika': {
-    priceFrom: 'от 5 BYN/м.п',
+    priceFrom: 'от 25 BYN/м.п',
     includes: [
       'Разводка труб из полипропилена и сшитого полиэтилена',
       'Штробление стен под трубы',

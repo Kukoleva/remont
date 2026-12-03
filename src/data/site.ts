@@ -15,7 +15,6 @@ export const site = {
     viber: 'https://viber.click/375256669409',
   },
   address: {
-    street: 'ул. Давыдовская, 18',
     city: 'Гомель',
     country: 'BY',
   },
