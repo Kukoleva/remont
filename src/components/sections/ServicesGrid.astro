@@ -6,7 +6,6 @@ interface Card {
   label: string;
   desc: string;
   price: string;
-  icon: string;
 }
 
 interface Props {
@@ -16,23 +15,27 @@ interface Props {
 const { services } = Astro.props;
 ---
 
-<section id="services" class="mx-auto max-w-7xl scroll-mt-20 px-4 py-20 sm:px-6">
-  <SectionHeading tag="услуги" title="Виды ремонтных работ в Гомеле" />
-  <p class="mx-auto mb-8 max-w-3xl text-center text-muted">
-    Выполняем косметический, капитальный и дизайнерский ремонт квартир под ключ в Гомеле и районе.
-    Работы по укладке плитки, монтажу сантехники и электрике — с договором и гарантией 3 года.
-  </p>
-  <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-    {services.map((s) => (
-      <a
-        href={s.href}
-        class="group rounded-2xl border border-line bg-card p-6 transition-all hover:-translate-y-1 hover:border-accent/60 hover:shadow-xl hover:shadow-accent/10"
-      >
-        <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-accent-soft text-2xl">{s.icon}</div>
-        <h3 class="text-lg font-extrabold">{s.label}</h3>
-        <p class="mt-2 text-sm leading-relaxed text-muted">{s.desc}</p>
-        <p class="mt-4 font-display text-base font-bold text-accent">{s.price}</p>
-      </a>
-    ))}
+<section id="services" class="section scroll-mt-20">
+  <div class="container-ql">
+    <SectionHeading align="left" tag="услуги" title="Ремонтные работы в Гомеле" />
+    <div class="grid gap-px overflow-hidden rounded-[3px] border border-border-hairline bg-border-hairline sm:grid-cols-2 lg:grid-cols-3">
+      {services.map((s, i) => (
+        <a
+          href={s.href}
+          class="group reveal flex flex-col justify-between bg-bg-champagne p-8 transition-colors duration-300 hover:bg-bg-elevated"
+          style={`--reveal-delay:${(i % 3) * 80}ms`}
+        >
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="font-display text-sm text-text-muted">{(i + 1).toString().padStart(2, '0')}</span>
+              <span class="h-px w-8 bg-border-hairline transition-colors duration-300 group-hover:bg-accent-gold" aria-hidden="true"></span>
+            </div>
+            <h3 class="mt-6 text-xl font-medium leading-snug text-text-deep">{s.label}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-text-muted">{s.desc}</p>
+          </div>
+          <p class="mt-8 text-sm font-semibold text-text-deep">{s.price}</p>
+        </a>
+      ))}
+    </div>
   </div>
 </section>

@@ -3,15 +3,19 @@ import { site } from '../../data/site';
 import SectionHeading from '../ui/SectionHeading.astro';
 ---
 
-<section id="reviews" class="border-y border-line bg-card">
-  <div class="mx-auto max-w-7xl scroll-mt-20 px-4 py-20 sm:px-6">
-    <SectionHeading tag="отзывы" title="Что говорят клиенты" />
-    <div class="grid gap-5 md:grid-cols-3">
-      {site.reviews.map((r) => (
-        <blockquote class="rounded-2xl border border-line bg-bg p-7">
-          <div class="text-lg text-accent">{'★'.repeat(r.stars)}</div>
-          <p class="mt-4 text-sm leading-relaxed text-muted">«{r.text}»</p>
-          <footer class="mt-5 text-sm font-extrabold">{r.name}</footer>
+<section id="reviews" class="section bg-bg-sand">
+  <div class="container-ql">
+    <SectionHeading align="left" tag="отзывы" title="Что говорят клиенты" />
+    <div class="grid gap-10 md:grid-cols-3">
+      {site.reviews.map((r, i) => (
+        <blockquote class="reveal flex flex-col justify-between" style={`--reveal-delay:${i * 80}ms`}>
+          <div>
+            <div class="flex gap-1 text-accent-gold" aria-label={`Оценка ${r.stars} из 5`}>
+              {'★'.repeat(r.stars)}
+            </div>
+            <p class="mt-5 text-base leading-relaxed text-text-muted">«{r.text}»</p>
+          </div>
+          <footer class="mt-6 text-sm font-semibold text-text-deep">{r.name}</footer>
         </blockquote>
       ))}
     </div>

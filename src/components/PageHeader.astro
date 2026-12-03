@@ -1,0 +1,43 @@
+---
+interface Crumb {
+  name: string;
+  href?: string;
+}
+
+interface Props {
+  title: string;
+  eyebrow?: string;
+  breadcrumb?: Crumb[];
+  intro?: string;
+}
+
+const { title, eyebrow, breadcrumb = [], intro } = Astro.props;
+---
+
+<section class="border-b border-border-hairline pt-16">
+  <div class="container-ql pt-14 pb-14">
+    {breadcrumb.length > 0 && (
+      <nav aria-label="Хлебные крошки" class="mb-6 flex flex-wrap items-center gap-2 text-xs text-text-muted">
+        <a href="/" class="transition-colors hover:text-text-deep hover:underline hover:decoration-accent-gold decoration-1 underline-offset-4">Главная</a>
+        {breadcrumb.map((b) => (
+          <span class="flex items-center gap-2">
+            <span aria-hidden="true" class="text-text-muted">/</span>
+            {b.href ? (
+              <a href={b.href} class="transition-colors hover:text-text-deep hover:underline hover:decoration-accent-gold decoration-1 underline-offset-4">{b.name}</a>
+            ) : (
+              <span class="text-text-deep">{b.name}</span>
+            )}
+          </span>
+        ))}
+      </nav>
+    )}
+    {eyebrow && (
+      <p class="mb-5 inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.3em] text-text-muted">
+        <span class="h-px w-8 bg-accent-gold" aria-hidden="true"></span>
+        {eyebrow}
+      </p>
+    )}
+    <h1 class="max-w-4xl font-display text-4xl font-medium leading-tight tracking-tight text-text-deep sm:text-5xl">{title}</h1>
+    {intro && <p class="mt-6 max-w-2xl text-lg leading-relaxed text-text-muted">{intro}</p>}
+  </div>
+</section>

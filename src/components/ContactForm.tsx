@@ -12,7 +12,7 @@ export default function ContactForm() {
   };
 
   const inputCls =
-    'mt-2 w-full rounded-xl border border-line bg-bg px-4 py-3 text-sm text-fg outline-none focus:border-accent';
+    'mt-2 w-full rounded-[3px] border border-border-hairline bg-bg-champagne px-4 py-3 text-sm text-text-primary outline-none transition-colors focus:border-accent-gold';
 
   return (
     <form
@@ -20,12 +20,12 @@ export default function ContactForm() {
         e.preventDefault();
         submit();
       }}
-      className="rounded-2xl border border-white/15 bg-dark-2 p-6 sm:p-8"
+      className="rounded-[3px] border border-accent-gold/30 bg-bg-elevated p-6 shadow-ql sm:p-8"
     >
-      <h3 className="font-display text-lg font-bold">Заявка на замер</h3>
-      <p className="mt-1 text-xs text-white/50">Отвечу в течение часа в рабочее время.</p>
+      <h3 className="font-display text-xl font-medium text-text-deep">Заявка на замер</h3>
+      <p className="mt-1 text-xs text-text-muted">Отвечу в течение часа в рабочее время.</p>
 
-      <label className="mt-5 block text-sm font-semibold text-white/80" htmlFor="cf-name">
+      <label className="mt-5 block text-sm font-medium text-text-deep" htmlFor="cf-name">
         Ваше имя
       </label>
       <input
@@ -36,7 +36,7 @@ export default function ContactForm() {
         placeholder="Как к вам обращаться"
       />
 
-      <label className="mt-4 block text-sm font-semibold text-white/80" htmlFor="cf-phone">
+      <label className="mt-4 block text-sm font-medium text-text-deep" htmlFor="cf-phone">
         Телефон
       </label>
       <input
@@ -49,7 +49,7 @@ export default function ContactForm() {
         required
       />
 
-      <label className="mt-4 block text-sm font-semibold text-white/80" htmlFor="cf-msg">
+      <label className="mt-4 block text-sm font-medium text-text-deep" htmlFor="cf-msg">
         Что нужно сделать?
       </label>
       <textarea
@@ -62,11 +62,11 @@ export default function ContactForm() {
 
       <button
         type="submit"
-        className="mt-6 w-full rounded-xl bg-accent py-3.5 text-sm font-bold text-white transition-colors hover:bg-accent-dark"
+        className="mt-6 w-full rounded-[3px] border border-accent-gold bg-text-primary px-4 py-3.5 text-sm font-medium text-bg-champagne transition-colors hover:bg-dark-2"
       >
         Отправить в WhatsApp →
       </button>
-      <p className="mt-3 text-[11px] leading-relaxed text-white/40">
+      <p className="mt-3 text-[11px] leading-relaxed text-text-muted">
         Заявка формируется в WhatsApp — ничего не публикуется. Бесплатно и ни к чему не обязывает.
       </p>
     </form>

@@ -2,11 +2,12 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/sections/Hero.astro';
+import Philosophy from '../components/sections/Philosophy.astro';
 import ServicesGrid from '../components/sections/ServicesGrid.astro';
+import Gallery from '../components/sections/Gallery.astro';
 import Process from '../components/sections/Process.astro';
 import Reviews from '../components/sections/Reviews.astro';
 import FAQ from '../components/sections/FAQ.astro';
-import Gallery from '../components/sections/Gallery.astro';
 import CTA from '../components/sections/CTA.astro';
 import Calculator from '../components/Calculator.tsx';
 import { site } from '../data/site';
@@ -19,7 +20,6 @@ const services = allServices
     label: s.data.label,
     desc: s.data.short,
     price: s.data.priceFrom,
-    icon: s.data.icon,
   }));
 
 const title =
@@ -54,36 +54,15 @@ const businessJsonLd = {
     'ремонт под ключ',
   ],
 };
-
 ---
 
 <BaseLayout title={title} description={description} image="/images/og-default.jpeg" jsonLd={[businessJsonLd]}>
   <main id="top">
     <Hero />
-
-    <!-- Бегущая строка -->
-    <div class="marquee overflow-hidden border-b border-line bg-accent py-3.5">
-      <div class="marquee-track">
-        {[0, 1].map((i) => (
-          <div class="flex shrink-0 items-center">
-            {['Ремонт квартир', 'Ремонт ванных', 'Дизайнерский ремонт', 'Укладка плитки', 'Сантехника', 'Электрика', 'Косметический ремонт', 'Капитальный ремонт', 'Ремонт под ключ'].map(
-              (t) => (
-                <span class="mx-6 text-sm font-extrabold uppercase tracking-widest text-white">
-                  {t} <span class="ml-6 text-white/60">&#10030;</span>
-                </span>
-              ),
-            )}
-          </div>
-        ))}
-      </div>
-    </div>
-
+    <Philosophy />
     <ServicesGrid services={services} />
-
-    <Calculator client:load />
-
+    <Calculator client:visible />
     <Gallery title="Фото выполненных работ" tag="портфолио" />
-
     <Process />
     <Reviews />
     <FAQ items={site.faq} />

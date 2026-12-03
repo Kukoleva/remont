@@ -1,61 +1,59 @@
 ---
-import { Image } from 'astro:assets';
-import heroImg from '../assets/images/hero.jpeg';
 import { site } from '../data/site';
 import { servicesNav } from '../data/navigation';
+
+const navLink =
+  'text-sm font-medium text-text-muted transition-colors hover:text-text-deep hover:underline hover:decoration-accent-gold decoration-1 underline-offset-4';
 ---
 
-<header class="fixed inset-x-0 top-0 z-50 border-b border-line/70 bg-bg/85 backdrop-blur-md">
-  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
-    <a href="/" class="flex items-center gap-2 font-display text-lg font-bold">
-      <Image src={heroImg} alt="Логотип РемонтГомель — ремонт квартир в Гомеле" width={28} height={28} class="rounded-md object-cover" />
-      <span>Ремонт<span class="text-accent">Гомель</span></span>
+<header class="fixed inset-x-0 top-0 z-50 border-b border-border-hairline bg-bg-champagne/85 backdrop-blur-md">
+  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+    <a href="/" class="shrink-0" aria-label="РемонтГомель — ремонт квартир в Гомеле">
+      <span class="font-display text-[22px] font-medium leading-none tracking-tight text-text-deep">
+        Ремонт<span class="mx-1 text-accent-gold">·</span>Гомель
+      </span>
     </a>
 
     <nav class="hidden items-center gap-7 lg:flex">
-      <a href="/" class="text-sm font-semibold text-muted transition-colors hover:text-accent">Главная</a>
-      <details class="relative">
-        <summary class="cursor-pointer list-none text-sm font-semibold text-muted transition-colors hover:text-accent [&::-webkit-details-marker]:hidden">
-          Услуги <span class="text-xs text-accent">▾</span>
+      <a href="/" class={navLink}>Главная</a>
+      <details class="group relative">
+        <summary class="flex cursor-pointer list-none items-center gap-1.5 text-sm font-medium text-text-muted transition-colors hover:text-text-deep [&::-webkit-details-marker]:hidden">
+          Услуги
+          <svg class="h-3.5 w-3.5 text-accent-gold transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </summary>
-        <div class="absolute left-0 top-full z-50 min-w-[240px] rounded-2xl border border-line bg-card p-2 shadow-2xl">
+        <div class="absolute left-0 top-full z-50 mt-2 min-w-[260px] rounded-[3px] border border-border-hairline bg-bg-elevated p-1.5 shadow-ql">
           {servicesNav.map((s) => (
-            <a href={s.href} class="block rounded-xl px-4 py-2.5 text-sm font-semibold text-fg transition-colors hover:bg-accent-soft hover:text-accent">
+            <a href={s.href} class="block rounded-[3px] px-4 py-2.5 text-sm font-medium text-text-deep transition-colors hover:bg-bg-sand hover:underline hover:decoration-accent-gold decoration-1 underline-offset-4">
               {s.label}
             </a>
           ))}
         </div>
       </details>
-      <a href="/about/" class="text-sm font-semibold text-muted transition-colors hover:text-accent">О мастере</a>
-      <a href="/blog/" class="text-sm font-semibold text-muted transition-colors hover:text-accent">Блог</a>
-      <a href="/contacts/" class="text-sm font-semibold text-muted transition-colors hover:text-accent">Контакты</a>
+      <a href="/about/" class={navLink}>О мастере</a>
+      <a href="/blog/" class={navLink}>Блог</a>
+      <a href="/contacts/" class={navLink}>Контакты</a>
     </nav>
 
-    <div class="hidden items-center gap-3 lg:flex">
-      <a href={site.contacts.phoneHref} class="text-sm font-bold hover:text-accent">{site.contacts.phone}</a>
-      <a
-        href={site.contacts.whatsapp}
-        target="_blank"
-        rel="noreferrer"
-        class="rounded-full bg-accent px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-accent/25 transition-colors hover:bg-accent-dark"
-      >
+    <div class="hidden items-center gap-4 lg:flex">
+      <a href={site.contacts.phoneHref} class="text-sm font-semibold text-text-deep transition-colors hover:underline hover:decoration-accent-gold decoration-1 underline-offset-4">{site.contacts.phone}</a>
+      <a href={site.contacts.whatsapp} target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 rounded-[3px] border border-accent-gold bg-text-primary px-4 py-2 text-sm font-medium text-bg-champagne transition-colors hover:bg-dark-2">
         Замер бесплатно
       </a>
     </div>
 
     <details class="lg:hidden">
-      <summary class="flex h-10 w-10 list-none cursor-pointer items-center justify-center rounded-xl border border-line text-lg [&::-webkit-details-marker]:hidden">
-        ☰
+      <summary class="flex h-10 w-10 list-none cursor-pointer items-center justify-center rounded-[3px] border border-border-hairline text-text-deep [&::-webkit-details-marker]:hidden" aria-label="Открыть меню">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </summary>
-      <nav class="absolute inset-x-0 top-16 border-t border-line bg-bg px-4 py-4 shadow-2xl">
-        <a href="/" class="block border-b border-line/50 py-3 text-sm font-semibold">Главная</a>
+      <nav class="absolute inset-x-0 top-16 border-b border-border-hairline bg-bg-champagne px-4 py-4 shadow-ql">
+        <a href="/" class="block border-b border-border-hairline py-3 text-sm font-medium text-text-deep">Главная</a>
         {servicesNav.map((s) => (
-          <a href={s.href} class="block border-b border-line/50 py-3 text-sm font-semibold">{s.label}</a>
+          <a href={s.href} class="block border-b border-border-hairline py-3 text-sm font-medium text-text-deep">{s.label}</a>
         ))}
-        <a href="/about/" class="block border-b border-line/50 py-3 text-sm font-semibold">О мастере</a>
-        <a href="/blog/" class="block border-b border-line/50 py-3 text-sm font-semibold">Блог</a>
-        <a href="/contacts/" class="block border-b border-line/50 py-3 text-sm font-semibold">Контакты</a>
-        <a href={site.contacts.phoneHref} class="block py-3 text-sm font-bold text-accent">{site.contacts.phone}</a>
+        <a href="/about/" class="block border-b border-border-hairline py-3 text-sm font-medium text-text-deep">О мастере</a>
+        <a href="/blog/" class="block border-b border-border-hairline py-3 text-sm font-medium text-text-deep">Блог</a>
+        <a href="/contacts/" class="block border-b border-border-hairline py-3 text-sm font-medium text-text-deep">Контакты</a>
+        <a href={site.contacts.phoneHref} class="block py-3 text-sm font-semibold text-text-deep">{site.contacts.phone}</a>
       </nav>
     </details>
   </div>

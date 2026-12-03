@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
 
 const posts = (await getCollection('blog')).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
@@ -21,33 +22,29 @@ const breadcrumbJsonLd = {
 ---
 
 <BaseLayout title={title} description={description} jsonLd={[breadcrumbJsonLd]}>
-  <section class="border-b border-line bg-dark pt-16 text-white">
-    <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-      <nav aria-label="Хлебные крошки" class="mb-4 flex items-center gap-2 text-sm text-white/50">
-        <a href="/" class="transition-colors hover:text-accent">Главная</a>
-        <span aria-hidden="true">›</span>
-        <span class="text-white/80">Блог</span>
-      </nav>
-      <h1 class="font-display text-3xl font-bold sm:text-5xl">Блог</h1>
-    </div>
-  </section>
-
-  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-      {posts.map((post) => (
-        <a
-          href={`/blog/${post.id}/`}
-          class="group rounded-2xl border border-line bg-card p-6 transition-all hover:-translate-y-1 hover:border-accent/60 hover:shadow-xl hover:shadow-accent/10"
-        >
-          <time datetime={post.data.pubDate.toISOString()} class="text-xs uppercase tracking-wider text-muted">
-            {post.data.pubDate.toLocaleDateString('ru-RU', { year: 'numeric', month: 'long', day: 'numeric' })}
-          </time>
-          <h2 class="mt-3 text-lg font-extrabold leading-snug transition-colors group-hover:text-accent">
-            {post.data.title}
-          </h2>
-          <p class="mt-2 text-sm leading-relaxed text-muted">{post.data.description}</p>
-        </a>
-      ))}
+  <PageHeader
+    title="Блог"
+    eyebrow="блог"
+    breadcrumb={[{ name: 'Блог' }]}
+    intro="Практические советы о ремонте — от выбора плитки до приёмки объекта."
+  />
+  <section class="section">
+    <div class="container-ql">
+      <div class="grid gap-px overflow-hidden rounded-[3px] border border-border-hairline bg-border-hairline md:grid-cols-2 lg:grid-cols-3">
+        {posts.map((post) => (
+          <a href={`/blog/${post.id}/`} class="group reveal flex flex-col justify-between bg-bg-champagne p-8 transition-colors hover:bg-bg-elevated">
+            <div>
+              <time datetime={post.data.pubDate.toISOString()} class="text-xs uppercase tracking-[0.14em] text-text-muted">
+                {post.data.pubDate.toLocaleDateString('ru-RU', { year: 'numeric', month: 'long', day: 'numeric' })}
+              </time>
+              <h2 class="mt-4 text-xl font-medium leading-snug text-text-deep underline decoration-transparent decoration-1 underline-offset-4 transition-colors group-hover:decoration-accent-gold">
+                {post.data.title}
+              </h2>
+              <p class="mt-3 text-sm leading-relaxed text-text-muted">{post.data.description}</p>
+            </div>
+          </a>
+        ))}
+      </div>
     </div>
   </section>
 </BaseLayout>

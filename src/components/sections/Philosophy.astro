@@ -1,0 +1,49 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro';
+import Button from '../ui/Button.astro';
+
+const pillars = [
+  ['Договор', 'Фиксирую цену, сроки и перечень работ на бумаге до старта'],
+  ['Смета', 'Каждый вид работ с ценой за единицу — без «сюрпризов»'],
+  ['Гарантия 3 года', 'На все выполненные работы, официально как ИП'],
+  ['Фотоотчёты', 'Показываю скрытые работы и каждый этап'],
+];
+---
+
+<section class="section bg-bg-sand">
+  <div class="container-ql">
+    <div class="grid gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <SectionHeading align="left" tag="философия" title="Ремонт, за который не стыдно" />
+        <p class="max-w-xl text-lg leading-relaxed text-text-muted">
+          Работаю по договору с фиксированной сметой — цена и сроки не меняются в процессе. Бесплатный
+          выезд на замер, поэтапные фотоотчёты и гарантия 3 года на все работы.
+        </p>
+        <blockquote class="mt-10 border-l border-accent-gold pl-6">
+          <p class="font-display text-2xl font-medium leading-snug text-text-deep">
+            «Дешёвый ремонт — самый дорогой. Скупой платит дважды.»
+          </p>
+        </blockquote>
+        <div class="mt-10">
+          <Button href="/about/" variant="outline">О мастере</Button>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <ul class="divide-y divide-border-hairline border-y border-border-hairline">
+          {pillars.map(([t, d]) => (
+            <li class="flex gap-6 py-6">
+              <div class="pt-1.5">
+                <span class="flex h-2 w-2 rounded-full bg-accent-gold" aria-hidden="true"></span>
+              </div>
+              <div>
+                <h3 class="text-sm font-semibold text-text-deep">{t}</h3>
+                <p class="mt-1 text-sm leading-relaxed text-text-muted">{d}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

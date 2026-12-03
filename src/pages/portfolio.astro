@@ -1,0 +1,70 @@
+---
+import { Image, type ImageMetadata } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import CTA from '../components/sections/CTA.astro';
+import { workTitles } from '../data/works';
+
+const title = 'Портфолио — фото выполненных работ по ремонту квартир в Гомеле';
+const description = 'Фото выполненных ремонтов квартир в Гомеле: ванные комнаты, кухни, комнаты, укладка плитки, отделка. Реальные объекты мастера РемонтГомель.';
+
+const modules = import.meta.glob<{ default: ImageMetadata }>('../assets/images/works/*.jpeg', { eager: true });
+const images = Object.entries(modules)
+  .map(([path, mod]) => {
+    const file = path.split(/[\\/]/).pop() ?? '';
+    const fileName = file.replace(/\.[^/.]+$/, '');
+    const info = workTitles[fileName] ?? {};
+    const num = Number.parseInt(fileName.replace(/\D/g, '') || '0', 10);
+    return {
+      src: mod.default,
+      title: info.title || (num ? `Работа ${num}` : fileName),
+      alt: info.alt || `Ремонт — ${fileName}`,
+      tag: info.tag || 'портфолио',
+    };
+  })
+  .sort((a, b) => a.num - b.num);
+
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Главная', item: 'https://vdomeremont.by/' },
+    { '@type': 'ListItem', position: 2, name: 'Портфолио', item: 'https://vdomeremont.by/portfolio/' },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} jsonLd={[breadcrumbJsonLd]}>
+  <PageHeader
+    title="Портфолио"
+    eyebrow="портфолио"
+    breadcrumb={[{ name: 'Портфолио' }]}
+    intro="Реальные объекты в Гомеле и районе — от косметического ремонта до дизайн-проектов."
+  />
+  <section class="section">
+    <div class="container-ql">
+      <div class="grid grid-cols-2 gap-px overflow-hidden rounded-[3px] border border-border-hairline bg-border-hairline md:grid-cols-3">
+        {images.map((img, i) => (
+          <figure class="reveal bg-bg-champagne" style={`--reveal-delay:${(i % 3) * 80}ms`}>
+            <div class="overflow-hidden">
+              <Image
+                src={img.src}
+                alt={img.alt}
+                width={640}
+                height={480}
+                loading={i < 6 ? 'eager' : 'lazy'}
+                decoding="async"
+                class="aspect-[4/3] w-full object-cover"
+              />
+            </div>
+            <figcaption class="flex items-center justify-between gap-3 border-t border-border-hairline px-4 py-3">
+              <span class="truncate text-xs text-text-muted">{img.title}</span>
+              <span class="shrink-0 text-[10px] font-medium uppercase tracking-[0.14em] text-accent-gold">{img.tag}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+  <CTA />
+</BaseLayout>

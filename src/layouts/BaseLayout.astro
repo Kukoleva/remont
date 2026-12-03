@@ -3,6 +3,10 @@ import '../styles/global.css';
 import SEO from '../components/SEO.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import interCyrillic from '@fontsource-variable/inter/files/inter-cyrillic-wght-normal.woff2?url';
+import cormorantLatin from '@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-normal.woff2?url';
+import cormorantCyrillic from '@fontsource-variable/cormorant-garamond/files/cormorant-garamond-cyrillic-wght-normal.woff2?url';
 
 interface Props {
   title: string;
@@ -20,6 +24,8 @@ const { title, description, image, canonical, type, jsonLd = [] } = Astro.props;
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
+    <!-- .js добавляется сразу: без JS reveal-контент остаётся видимым -->
+    <script is:inline>document.documentElement.classList.add('js');</script>
     <!-- Google Tag Manager: GTM-NKP6HHTV -->
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NKP6HHTV"></script>
     <script is:inline>
@@ -36,22 +42,16 @@ const { title, description, image, canonical, type, jsonLd = [] } = Astro.props;
     </script>
     <!-- /Google Analytics 4 -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="theme-color" content="#F5EFE6" />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <meta name="google-site-verification" content="ks00vCIs8or5gbyv3gl-NpjoIAI2SruItR7eFGefKaI" />
     <meta name="yandex-verification" content="bfd2a56e50ffbe7a" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="preload"
-      href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
-      as="style"
-      onload="this.rel='stylesheet'"
-    />
-    <noscript>
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" />
-    </noscript>
+    <!-- Self-hosted шрифты: preload критичных woff2 (latin + cyrillic) -->
+    <link rel="preload" href={cormorantCyrillic} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={cormorantLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={interCyrillic} as="font" type="font/woff2" crossorigin />
     <SEO title={title} description={description} image={image} canonical={canonical} type={type} jsonLd={jsonLd} />
 
     <!-- Yandex.Metrika counter -->
@@ -72,5 +72,9 @@ const { title, description, image, canonical, type, jsonLd = [] } = Astro.props;
     <Header />
     <slot />
     <Footer />
+    <script>
+      import { initReveal } from '../scripts/reveal';
+      initReveal();
+    </script>
   </body>
 </html>

@@ -3,21 +3,22 @@ import { Image } from 'astro:assets';
 import heroImg from '../../assets/images/hero.jpeg';
 import { site, wa } from '../../data/site';
 import Button from '../ui/Button.astro';
+
+const stats = [...site.stats, ['от 50 BYN/м²', 'стоимость работ']];
 ---
 
-<section class="relative overflow-hidden bg-dark pt-16 text-white">
-  <div class="pointer-events-none absolute -right-40 -top-40 h-[500px] w-[500px] rounded-full bg-accent/20 blur-[120px]" />
-  <div class="pointer-events-none absolute -bottom-40 -left-40 h-[400px] w-[400px] rounded-full bg-accent/10 blur-[100px]" />
-  <div class="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28">
-    <div class="grid items-center gap-12 lg:grid-cols-2">
-      <div>
-        <p class="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-white/80 backdrop-blur">
-          <span class="text-accent">&#10003;</span> Работаю по договору · гарантия 3 года
+<section class="relative border-b border-border-hairline pt-16">
+  <div class="container-ql pt-14 pb-16 sm:pt-20 sm:pb-24">
+    <div class="grid gap-12 lg:grid-cols-12 lg:items-center">
+      <div class="lg:col-span-7">
+        <p class="mb-8 inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.3em] text-text-muted">
+          <span class="h-px w-8 bg-accent-gold" aria-hidden="true"></span>
+          Ремонт квартир · Гомель и район
         </p>
-        <h1 class="font-display text-4xl font-bold leading-[1.08] sm:text-5xl lg:text-6xl">
-          Ремонт квартир в <span class="text-accent">Гомеле</span> под ключ
+        <h1 class="font-display text-4xl font-medium leading-[1.08] tracking-tight text-text-deep sm:text-5xl lg:text-6xl">
+          Ремонт квартир в Гомеле под ключ
         </h1>
-        <p class="mt-6 max-w-lg text-lg leading-relaxed text-white/70">
+        <p class="mt-8 max-w-xl text-lg leading-relaxed text-text-muted">
           От косметического до дизайнерского — качественно, в срок и без скрытых доплат. Делаю ремонт
           ванных комнат, укладку плитки, сантехнику и электрику под ключ.
         </p>
@@ -26,35 +27,39 @@ import Button from '../ui/Button.astro';
             Бесплатный замер
           </Button>
           <Button href="#works" variant="outline">
-            Фото работ
+            Наши работы
           </Button>
         </div>
       </div>
-      <div class="photo-ph relative aspect-[4/3] items-center justify-center overflow-hidden rounded-3xl border border-white/10 sm:aspect-[3/2]">
-        <Image
-          src={heroImg}
-          alt="Ремонт квартиры в Гомеле под ключ"
-          width={800}
-          height={800}
-          loading="eager"
-          decoding="async"
-          class="h-full w-full object-cover object-center"
-        />
-        <span class="absolute inset-0 z-10 flex items-center justify-center bg-black/40 px-4 text-center text-sm font-bold uppercase tracking-[0.3em] text-yellow-400 drop-shadow-md">
-          Дешёвый ремонт — самый дорогой. Скупой платит дважды.
-        </span>
-        <div class="absolute -bottom-4 -left-4 z-20 rounded-2xl border border-white/15 bg-dark-2/90 px-5 py-3 shadow-2xl backdrop-blur">
-          Гомель
-        </div>
+
+      <div class="lg:col-span-5">
+        <figure>
+          <div class="overflow-hidden rounded-[3px] border border-border-hairline">
+            <Image
+              src={heroImg}
+              alt="Ремонт квартиры в Гомеле под ключ"
+              width={800}
+              height={800}
+              loading="eager"
+              decoding="async"
+              class="aspect-[4/5] w-full object-cover"
+            />
+          </div>
+          <figcaption class="mt-4 flex items-center justify-between gap-4 text-xs text-text-muted">
+            <span>Гомель · избранные объекты</span>
+            <span class="h-px flex-1 bg-border-hairline" aria-hidden="true"></span>
+          </figcaption>
+        </figure>
       </div>
     </div>
-    <div class="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 lg:grid-cols-4">
-      {site.stats.map(([v, l]) => (
-        <div class="bg-dark px-6 py-5">
-          <p class="font-display text-2xl font-bold text-accent sm:text-3xl">{v}</p>
-          <p class="mt-1 text-xs font-semibold uppercase tracking-wider text-white/50">{l}</p>
+
+    <dl class="mt-16 grid grid-cols-1 divide-y divide-border-hairline border-y border-border-hairline sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+      {stats.map(([v, l]) => (
+        <div class="px-2 py-6 sm:px-6">
+          <dt class="font-display text-3xl font-medium text-text-deep">{v}</dt>
+          <dd class="mt-1.5 text-xs font-medium uppercase tracking-[0.16em] text-text-muted">{l}</dd>
         </div>
       ))}
-    </div>
+    </dl>
   </div>
 </section>

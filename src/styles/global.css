@@ -1,72 +1,195 @@
+/* =========================================================================
+   QUIET LUXURY — глобальная дизайн-система
+   Стек: Tailwind CSS v4 (@tailwindcss/vite)
+   Шрифты: self-hosted woff2 (Cormorant Garamond + Inter Variable)
+   ========================================================================= */
+
 @import 'tailwindcss';
+@import '@fontsource-variable/cormorant-garamond';
+@import '@fontsource-variable/inter';
 
+/* -------------------------------------------------------------------------
+   ДИЗАЙН-ТОКЕНЫ (Quiet Luxury) — строго по ТЗ.
+   @theme генерирует CSS-переменные в :root + Tailwind-утилиты
+   (bg-bg-champagne, text-text-muted, border-border-hairline, bg-accent-sage и т.д.).
+   ------------------------------------------------------------------------- */
 @theme {
-  --color-bg: #0a0a0a;
-  --color-card: #111111;
-  --color-fg: #ffffff;
-  --color-muted: #a1a1aa;
-  --color-line: #27272a;
-  --color-dark: #0a0a0a;
-  --color-dark-2: #141414;
-  --color-accent: #fde047;
-  --color-accent-dark: #a16207;
-  --color-accent-soft: #1a1200;
-  --font-display: 'Unbounded', sans-serif;
-  --font-body: 'Manrope', sans-serif;
+  /* Фоны */
+  --color-bg-champagne: #f5efe6;
+  --color-bg-sand: #efe7da;
+  --color-bg-elevated: #faf6f0;
+
+  /* Текст */
+  --color-text-primary: #2e2e2e;
+  --color-text-deep: #3b2f2a;
+  --color-text-muted: #6b625b;
+
+  /* Акценты */
+  --color-accent-sage: #8a9a7b;          /* шалфей — ТОЛЬКО фоны/теги */
+  --color-accent-sage-soft: #c8d1be;
+  --color-accent-gold: #b8975a;          /* золото — ТОЛЬКО hairline/иконка/точка */
+  --color-accent-gold-soft: #d4c4a0;
+  --color-border-hairline: #e5ddd0;
+
+  /* Семантические алиасы — чтобы текущие Tailwind-классы (bg-bg, text-fg,
+     text-muted, border-line, bg-card, text-accent и т.д.) сразу получали
+     новую палитру. Литеральные значения — без var()-цепочек, надёжнее. */
+  --color-bg: #f5efe6;
+  --color-card: #faf6f0;
+  --color-fg: #2e2e2e;
+  --color-muted: #6b625b;
+  --color-line: #e5ddd0;
+  --color-dark: #3b2f2a;
+  --color-dark-2: #2e2621;
+  --color-accent: #b8975a;
+  --color-accent-dark: #9a7c47;
+  --color-accent-soft: #c8d1be;
+
+  /* Шрифты */
+  --font-display: 'Cormorant Garamond Variable', Georgia, 'Times New Roman', serif;
+  --font-body: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
 }
 
-html {
-  scroll-behavior: smooth;
+/* Вспомогательные (нецветовые) токены */
+:root {
+  --ease-ql: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-ql: 0 1px 2px rgba(0, 0, 0, 0.04); /* тень — максимум */
+  --container-max: 80rem; /* 1280px */
+  --section-pad: clamp(5rem, 10vw, 10rem); /* 80px mobile → 160px desktop */
+  --reveal-delay-step: 80ms;
 }
 
-body {
-  @apply bg-bg text-fg font-body antialiased;
-  overflow-x: hidden;
-}
-
-::selection {
-  background: var(--color-accent);
-  color: #000;
-}
-
-::-webkit-scrollbar {
-  width: 10px;
-}
-::-webkit-scrollbar-track {
-  background: #0a0a0a;
-}
-::-webkit-scrollbar-thumb {
-  background: #27272a;
-  border-radius: 5px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-accent);
-}
-
-/* Плейсхолдер фото — диагональная штриховка */
-.photo-ph {
-  background: repeating-linear-gradient(-45deg, #171717 0 14px, #0f0f0f 14px 28px);
-}
-
-/* Бегущая строка */
-@keyframes marquee {
-  from {
-    transform: translateX(0);
+/* -------------------------------------------------------------------------
+   BASE
+   ------------------------------------------------------------------------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
-  to {
-    transform: translateX(-50%);
+
+  body {
+    background-color: var(--color-bg-champagne);
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    font-weight: 400;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  /* Едва заметный noise (2.5% opacity) поверх фона — SVG feTurbulence */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='160'%20height='160'%3E%3Cfilter%20id='n'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.8'%20numOctaves='4'%20stitchTiles='stitch'/%3E%3C/filter%3E%3Crect%20width='100%25'%20height='100%25'%20filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 160px 160px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    font-family: var(--font-display);
+    color: var(--color-text-deep);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  img {
+    max-width: 100%;
+    display: block;
+  }
+
+  ::selection {
+    background-color: var(--color-accent-sage-soft);
+    color: var(--color-text-deep);
   }
 }
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee 30s linear infinite;
+
+/* -------------------------------------------------------------------------
+   КОМПОНЕНТЫ / УТИЛИТЫ
+   ------------------------------------------------------------------------- */
+.section {
+  padding-block: var(--section-pad);
 }
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
+
+.container-ql {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: 1rem;
 }
+@media (min-width: 640px) {
+  .container-ql {
+    padding-inline: 1.5rem;
+  }
+}
+
+/* Hairline-бордеры (0.5px) */
+.hairline {
+  border: 0.5px solid var(--color-border-hairline);
+}
+.hairline-b {
+  border-bottom: 0.5px solid var(--color-border-hairline);
+}
+.hairline-t {
+  border-top: 0.5px solid var(--color-border-hairline);
+}
+
+/* Максимально допустимая тень */
+.shadow-ql {
+  box-shadow: var(--shadow-ql);
+}
+
+/* -------------------------------------------------------------------------
+   REVEAL-АНИМАЦИЯ (fade-in + translateY(10px), 800ms, stagger 80ms)
+   По умолчанию контент видим. Класс .js (на <html>) включает скрытие
+   до появления. IntersectionObserver добавляет .is-visible.
+   ------------------------------------------------------------------------- */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 800ms var(--ease-ql),
+    transform 800ms var(--ease-ql);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* -------------------------------------------------------------------------
+   ДОСТУПНОСТЬ: prefers-reduced-motion
+   ------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track {
-    animation: none;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .js .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }

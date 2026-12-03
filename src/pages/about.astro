@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import heroImg from '../assets/images/hero.jpeg';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
 import Reviews from '../components/sections/Reviews.astro';
 import CTA from '../components/sections/CTA.astro';
 import { site } from '../data/site';
@@ -37,61 +38,52 @@ const breadcrumbJsonLd = {
 ---
 
 <BaseLayout title={title} description={description} jsonLd={[personJsonLd, breadcrumbJsonLd]}>
-  <section class="border-b border-line bg-dark pt-16 text-white">
-    <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-      <nav aria-label="Хлебные крошки" class="mb-4 flex items-center gap-2 text-sm text-white/50">
-        <a href="/" class="transition-colors hover:text-accent">Главная</a>
-        <span aria-hidden="true">›</span>
-        <span class="text-white/80">О мастере</span>
-      </nav>
-      <h1 class="font-display text-3xl font-bold sm:text-5xl">О мастере</h1>
-    </div>
-  </section>
-
-  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-    <div class="grid gap-10 lg:grid-cols-2 lg:items-start">
-      <div class="space-y-4 leading-relaxed text-muted">
-        <p class="text-lg font-semibold text-fg">
-          Здравствуйте. Занимаюсь ремонтом квартир в Гомеле и районе под ключ.
-        </p>
-        <p>
-          Выполняем косметический, капитальный и дизайнерский ремонт, а также отдельные виды работ:
-          укладку плитки, сантехнику, электрику, штукатурку и малярные работы. Работаю по договору с
-          фиксированной сметой — цена и сроки не меняются в процессе.
-        </p>
-        <p>
-          Бесплатно выезжаю на замер по Гомелю и району, считаю точную смету и даю гарантию 3 года на
-          все выполненные работы. На каждом этапе присылаю фотоотчёты.
-        </p>
-        <ul class="space-y-2 pt-2">
-          <li class="flex items-start gap-3">
-            <span class="text-accent">✓</span> Работаем по договору как ИП
-          </li>
-          <li class="flex items-start gap-3">
-            <span class="text-accent">✓</span> Гарантия 3 года
-          </li>
-          <li class="flex items-start gap-3">
-            <span class="text-accent">✓</span> Бесплатный выезд и смета
-          </li>
-          <li class="flex items-start gap-3">
-            <span class="text-accent">✓</span> Помощь с закупкой материалов
-          </li>
-        </ul>
-      </div>
-      <div class="overflow-hidden rounded-3xl border border-line">
-        <Image
-          src={heroImg}
-          alt="Мастер по ремонту квартир в Гомеле"
-          width={800}
-          height={800}
-          loading="lazy"
-          decoding="async"
-          class="h-full w-full object-cover"
-        />
+  <PageHeader title="О мастере" eyebrow="о мастере" breadcrumb={[{ name: 'О мастере' }]} />
+  <section class="section">
+    <div class="container-ql">
+      <div class="grid gap-12 lg:grid-cols-2 lg:items-start">
+        <div class="space-y-4 leading-relaxed text-text-muted">
+          <p class="text-lg font-medium text-text-deep">
+            Здравствуйте. Занимаюсь ремонтом квартир в Гомеле и районе под ключ.
+          </p>
+          <p>
+            Выполняем косметический, капитальный и дизайнерский ремонт, а также отдельные виды работ:
+            укладку плитки, сантехнику, электрику, штукатурку и малярные работы. Работаю по договору с
+            фиксированной сметой — цена и сроки не меняются в процессе.
+          </p>
+          <p>
+            Бесплатно выезжаю на замер по Гомелю и району, считаю точную смету и даю гарантию 3 года на
+            все выполненные работы. На каждом этапе присылаю фотоотчёты.
+          </p>
+          <ul class="space-y-3 border-t border-border-hairline pt-6">
+            <li class="flex items-start gap-3">
+              <span class="mt-1.5 flex h-1.5 w-1.5 shrink-0 rounded-full bg-accent-gold" aria-hidden="true"></span> Работаем по договору как ИП
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1.5 flex h-1.5 w-1.5 shrink-0 rounded-full bg-accent-gold" aria-hidden="true"></span> Гарантия 3 года
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1.5 flex h-1.5 w-1.5 shrink-0 rounded-full bg-accent-gold" aria-hidden="true"></span> Бесплатный выезд и смета
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1.5 flex h-1.5 w-1.5 shrink-0 rounded-full bg-accent-gold" aria-hidden="true"></span> Помощь с закупкой материалов
+            </li>
+          </ul>
+        </div>
+        <div class="overflow-hidden rounded-[3px] border border-border-hairline">
+          <Image
+            src={heroImg}
+            alt="Мастер по ремонту квартир в Гомеле"
+            width={800}
+            height={800}
+            loading="lazy"
+            decoding="async"
+            class="aspect-[4/5] w-full object-cover"
+          />
+        </div>
       </div>
     </div>
   </section>
-
   <Reviews />
   <CTA />
 </BaseLayout>

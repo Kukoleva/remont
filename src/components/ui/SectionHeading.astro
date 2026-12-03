@@ -2,16 +2,21 @@
 interface Props {
   tag?: string;
   title: string;
+  align?: 'left' | 'center';
 }
 
-const { tag, title } = Astro.props;
+const { tag, title, align = 'center' } = Astro.props;
 ---
 
-<div class="mb-12 text-center">
+<div class:list={['mb-12', align === 'center' ? 'text-center' : 'text-left']}>
   {tag && (
-    <p class="mb-3 inline-block rounded-full bg-accent-soft px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-accent-dark">
+    <p class="mb-4 inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.3em] text-text-muted">
+      <span class="h-px w-6 bg-accent-gold" aria-hidden="true"></span>
       {tag}
+      {align === 'center' && <span class="h-px w-6 bg-accent-gold" aria-hidden="true"></span>}
     </p>
   )}
-  <h2 class="font-display text-3xl font-bold sm:text-4xl">{title}</h2>
+  <h2 class="font-display text-3xl font-medium leading-tight tracking-tight text-text-deep sm:text-4xl">
+    {title}
+  </h2>
 </div>

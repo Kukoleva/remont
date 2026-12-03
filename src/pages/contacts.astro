@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
 import CTA from '../components/sections/CTA.astro';
 import { site } from '../data/site';
 
@@ -44,51 +45,45 @@ const contacts = [
 ---
 
 <BaseLayout title={title} description={description} jsonLd={[contactJsonLd, breadcrumbJsonLd]}>
-  <section class="border-b border-line bg-dark pt-16 text-white">
-    <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-      <nav aria-label="Хлебные крошки" class="mb-4 flex items-center gap-2 text-sm text-white/50">
-        <a href="/" class="transition-colors hover:text-accent">Главная</a>
-        <span aria-hidden="true">›</span>
-        <span class="text-white/80">Контакты</span>
-      </nav>
-      <h1 class="font-display text-3xl font-bold sm:text-5xl">Контакты</h1>
-    </div>
-  </section>
-
-  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-    <div class="grid gap-6 lg:grid-cols-3">
-      <div class="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:col-span-2">
-        {contacts.map((c) => (
-          <a href={c.href} target="_blank" rel="noreferrer" class="bg-card p-6 transition-colors hover:bg-dark-2">
-            <p class="text-xs uppercase tracking-widest text-muted">{c.label}</p>
-            <p class="mt-2 font-bold text-accent">{c.value}</p>
-          </a>
-        ))}
-      </div>
-      <div class="rounded-2xl border border-line bg-card p-6">
-        <h2 class="font-display text-xl font-bold">Адрес, график и зона работы</h2>
-        <ul class="mt-4 space-y-3 text-sm text-muted">
-          <li>📍 {site.address.street}, {site.address.city}</li>
-          <li>🚗 Гомель и район — выезд на замер бесплатно</li>
-          <li>🕘 Пн–Вс: 9:00–20:00</li>
-          <li>📄 Работаю официально как ИП — по договору</li>
-          <li>🛡️ Гарантия 3 года на все работы</li>
-        </ul>
+  <PageHeader title="Контакты" eyebrow="контакты" breadcrumb={[{ name: 'Контакты' }]} />
+  <section class="section">
+    <div class="container-ql">
+      <div class="grid gap-6 lg:grid-cols-3">
+        <div class="grid gap-px overflow-hidden rounded-[3px] border border-border-hairline bg-border-hairline sm:grid-cols-2 lg:col-span-2">
+          {contacts.map((c) => (
+            <a href={c.href} target="_blank" rel="noreferrer" class="group bg-bg-champagne p-6 transition-colors hover:bg-bg-elevated">
+              <p class="text-xs uppercase tracking-[0.16em] text-text-muted">{c.label}</p>
+              <p class="mt-2 font-semibold text-text-deep underline decoration-transparent decoration-1 underline-offset-4 transition-colors group-hover:decoration-accent-gold">{c.value}</p>
+            </a>
+          ))}
+        </div>
+        <div class="rounded-[3px] border border-border-hairline bg-bg-elevated p-6">
+          <h2 class="font-display text-xl font-medium text-text-deep">Адрес, график и зона работы</h2>
+          <ul class="mt-4 space-y-3 text-sm text-text-muted">
+            <li class="flex gap-2.5"><span class="mt-1.5 flex h-1.5 w-1.5 shrink-0 rounded-full bg-accent-gold" aria-hidden="true"></span> {site.address.street}, {site.address.city}</li>
+            <li class="flex gap-2.5"><span class="mt-1.5 flex h-1.5 w-1.5 shrink-0 rounded-full bg-accent-gold" aria-hidden="true"></span> Гомель и район — выезд на замер бесплатно</li>
+            <li class="flex gap-2.5"><span class="mt-1.5 flex h-1.5 w-1.5 shrink-0 rounded-full bg-accent-gold" aria-hidden="true"></span> Пн–Вс: 9:00–20:00</li>
+            <li class="flex gap-2.5"><span class="mt-1.5 flex h-1.5 w-1.5 shrink-0 rounded-full bg-accent-gold" aria-hidden="true"></span> Работаю официально как ИП — по договору</li>
+            <li class="flex gap-2.5"><span class="mt-1.5 flex h-1.5 w-1.5 shrink-0 rounded-full bg-accent-gold" aria-hidden="true"></span> Гарантия 3 года на все работы</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="mx-auto max-w-7xl px-4 pb-16 sm:px-6">
-    <div class="overflow-hidden rounded-2xl border border-line">
-      <iframe
-        title="РемонтГомель — Гомель, ул. Давыдовская, 18"
-        src="https://yandex.by/map-widget/v1/?text=%D0%93%D0%BE%D0%BC%D0%B5%D0%BB%D1%8C%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%94%D0%B0%D0%B2%D1%8B%D0%B4%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%2018&z=16"
-        width="100%"
-        height="380"
-        style="border:0"
-        loading="lazy"
-        allowfullscreen
-      ></iframe>
+  <section class="pb-20">
+    <div class="container-ql">
+      <div class="overflow-hidden rounded-[3px] border border-border-hairline">
+        <iframe
+          title="РемонтГомель — Гомель, ул. Давыдовская, 18"
+          src="https://yandex.by/map-widget/v1/?text=%D0%93%D0%BE%D0%BC%D0%B5%D0%BB%D1%8C%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%94%D0%B0%D0%B2%D1%8B%D0%B4%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%2018&z=16"
+          width="100%"
+          height="380"
+          style="border:0"
+          loading="lazy"
+          allowfullscreen
+        ></iframe>
+      </div>
     </div>
   </section>
 

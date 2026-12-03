@@ -23,64 +23,76 @@ const { service, slug, details, content: Body } = Astro.props;
 const relatedServices = servicesNav.filter((s) => s.href !== `/${slug}/`);
 ---
 
-<section class="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-  <p class="max-w-3xl text-lg leading-relaxed text-muted">{service.intro}</p>
-  {Body && (
-    <div class="mt-8 max-w-3xl space-y-4 text-muted [&_h2]:mt-8 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-fg [&_p]:leading-relaxed">
-      <Body />
-    </div>
-  )}
-</section>
-
-<!-- H2: Цены (таблица) -->
-<section class="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-  <h2 class="mb-8 text-center font-display text-3xl font-bold">Цены</h2>
-  <div class="overflow-hidden rounded-2xl border border-line">
-    <table class="w-full text-left text-sm">
-      <thead>
-        <tr class="border-b border-line bg-card text-[11px] font-bold uppercase tracking-wider text-muted">
-          <th class="px-5 py-3">Вид работ</th>
-          <th class="px-5 py-3 text-right">Цена</th>
-        </tr>
-      </thead>
-      <tbody>
-        {details.priceTable.map((r) => (
-          <tr class="border-b border-line/60 last:border-0">
-            <td class="px-5 py-3 font-semibold">{r.name}</td>
-            <td class="px-5 py-3 text-right font-display font-bold text-accent">
-              {r.price} BYN <span class="text-xs font-normal text-muted">/{r.unit}</span>
-            </td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+<section class="section">
+  <div class="container-ql">
+    <p class="max-w-3xl text-lg leading-relaxed text-text-muted">{service.intro}</p>
+    {Body && (
+      <div class="mt-8 max-w-3xl space-y-4 text-text-muted [&_h2]:mt-10 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-medium [&_h2]:tracking-tight [&_h2]:text-text-deep [&_p]:leading-relaxed [&_a]:underline [&_a]:decoration-accent-gold [&_a]:decoration-1 [&_a]:underline-offset-4">
+        <Body />
+      </div>
+    )}
   </div>
-  <p class="mt-4 text-xs text-muted">Цены ориентировочные. Точную смету посчитаю после бесплатного замера.</p>
 </section>
 
-<!-- H2: Что входит в услугу -->
-<section class="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-  <h2 class="mb-8 text-center font-display text-3xl font-bold">Что входит в услугу</h2>
-  <ul class="grid gap-3 sm:grid-cols-2">
-    {details.includes.map((inc) => (
-      <li class="flex items-start gap-3 rounded-2xl border border-line bg-card p-4">
-        <span class="mt-0.5 text-accent">&#10003;</span>
-        <span class="text-sm font-semibold">{inc}</span>
-      </li>
-    ))}
-  </ul>
+<section class="section bg-bg-sand">
+  <div class="container-ql">
+    <div class="mx-auto max-w-4xl">
+      <h2 class="mb-8 font-display text-3xl font-medium tracking-tight text-text-deep">Цены</h2>
+      <div class="overflow-hidden rounded-[3px] border border-border-hairline">
+        <table class="w-full text-left text-sm">
+          <thead>
+            <tr class="border-b border-border-hairline bg-bg-elevated text-[11px] font-medium uppercase tracking-[0.14em] text-text-muted">
+              <th class="px-5 py-3">Вид работ</th>
+              <th class="px-5 py-3 text-right">Цена</th>
+            </tr>
+          </thead>
+          <tbody>
+            {details.priceTable.map((r) => (
+              <tr class="border-b border-border-hairline last:border-0">
+                <td class="px-5 py-3 text-text-primary">{r.name}</td>
+                <td class="px-5 py-3 text-right font-semibold text-text-deep">
+                  {r.price} BYN <span class="font-normal text-text-muted">/{r.unit}</span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-4 text-xs text-text-muted">Цены ориентировочные. Точную смету посчитаю после бесплатного замера.</p>
+    </div>
+  </div>
 </section>
 
-<Gallery items={details.gallery} title={`Наши проекты: ${service.label.toLowerCase()}`} />
+<section class="section">
+  <div class="container-ql">
+    <div class="mx-auto max-w-4xl">
+      <h2 class="mb-10 font-display text-3xl font-medium tracking-tight text-text-deep">Что входит в услугу</h2>
+      <ul class="grid gap-x-8 gap-y-4 sm:grid-cols-2">
+        {details.includes.map((inc) => (
+          <li class="flex items-start gap-3 border-b border-border-hairline pb-4">
+            <span class="mt-2 flex h-1.5 w-1.5 shrink-0 rounded-full bg-accent-gold" aria-hidden="true"></span>
+            <span class="text-sm text-text-primary">{inc}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
 
-<section class="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-  <h2 class="mb-8 text-center font-display text-3xl font-bold">Сопутствующие услуги</h2>
-  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-    {relatedServices.map((s) => (
-      <a href={s.href} class="rounded-2xl border border-line bg-card p-5 transition hover:-translate-y-1 hover:border-accent/60 hover:shadow-xl hover:shadow-accent/10">
-        <span class="font-bold">{s.label}</span>
-      </a>
-    ))}
+<Gallery title="Наши проекты" />
+
+<section class="section bg-bg-sand">
+  <div class="container-ql">
+    <div class="mx-auto max-w-4xl">
+      <h2 class="mb-8 font-display text-3xl font-medium tracking-tight text-text-deep">Сопутствующие услуги</h2>
+      <div class="grid gap-px overflow-hidden rounded-[3px] border border-border-hairline bg-border-hairline sm:grid-cols-2 lg:grid-cols-3">
+        {relatedServices.map((s) => (
+          <a href={s.href} class="group bg-bg-champagne p-6 transition-colors hover:bg-bg-elevated">
+            <span class="font-medium text-text-deep underline decoration-transparent decoration-1 underline-offset-4 transition-colors group-hover:decoration-accent-gold">{s.label}</span>
+          </a>
+        ))}
+      </div>
+    </div>
   </div>
 </section>
 

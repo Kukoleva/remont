@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import CTA from '../components/sections/CTA.astro';
+import FAQ from '../components/sections/FAQ.astro';
+import RenoCalculator from '../components/RenoCalculator.tsx';
+
+const title = 'Рассчитать стоимость ремонта квартиры в Гомеле — калькулятор сметы';
+const description = 'Калькулятор ремонта квартиры в Гомеле: выберите тип ремонта (косметический, капитальный, дизайнерский) и площадь — получите ориентировочную смету работ за минуту. Бесплатный замер.';
+
+const faq = [
+  { q: 'Что показывает калькулятор?', a: 'Ориентировочную стоимость работ по типу ремонта и площади, без учёта материалов. Точную смету считаю бесплатно после замера.' },
+  { q: 'Сколько стоит ремонт квартиры за м²?', a: 'Косметический — от 50 BYN/м², капитальный — от 200 BYN/м², дизайнерский — от 400 BYN/м². Это стоимость работ.' },
+  { q: 'Входит ли материал в расчёт?', a: 'Нет, калькулятор считает только работы. Материалы считаются отдельно — могу закупить их сам или работать с вашими.' },
+  { q: 'Как получить точную смету?', a: 'Оставьте заявку или напишите в WhatsApp — приеду на бесплатный замер и посчитаю точную цену, которую зафиксирую в договоре.' },
+];
+
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Главная', item: 'https://vdomeremont.by/' },
+    { '@type': 'ListItem', position: 2, name: 'Калькулятор', item: 'https://vdomeremont.by/calculator/' },
+  ],
+};
+
+const serviceJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Расчёт стоимости ремонта квартиры в Гомеле',
+  description,
+  areaServed: { '@type': 'City', name: 'Гомель' },
+  provider: { '@type': 'LocalBusiness', name: 'РемонтГомель', telephone: '+375 (25) 666-94-09', url: 'https://vdomeremont.by' },
+};
+---
+
+<BaseLayout title={title} description={description} jsonLd={[breadcrumbJsonLd, serviceJsonLd]}>
+  <PageHeader
+    title="Рассчитать стоимость ремонта квартиры в Гомеле"
+    eyebrow="калькулятор"
+    breadcrumb={[{ name: 'Калькулятор' }]}
+    intro="Выберите тип ремонта и площадь — за минуту узнаете ориентировочную смету работ."
+  />
+  <section class="section">
+    <div class="container-ql">
+      <RenoCalculator client:visible />
+    </div>
+  </section>
+  <FAQ items={faq} title="Вопросы о расчёте" />
+  <CTA />
+</BaseLayout>
